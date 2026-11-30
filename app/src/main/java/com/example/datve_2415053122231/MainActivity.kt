@@ -36,7 +36,28 @@ class MainActivity : AppCompatActivity() {
 
     }
     fun tinhTien_2231(){
+        val ten = edtKhachHang.text.toString().chuanHoaKhach_2231()
+        val soVe = edtSoVe.text.toString().trim().toIntOrNull()
 
+        if (ten.length !in 2..35) {
+            baoLoi("Tên phải từ 2 đến 35 kí tự", edtKhachHang)
+            return
+        }
+        if (soVe == null || soVe in 1..10){
+            baoLoi("Số vé phải là số nhueyen từ 1 đến 10", edtSoVe)
+            return
+        }
+
+        edtKhachHang.error = null
+        edtSoVe.error = null
+        soThuTu ++
+        val maVe = QuyTacVe_2231.taoMaVe_2231(soThuTu)
+        val tien = QuyTacVe_2231.tinhTien_2231(soVe, chkVip.isChecked)
+        veCuoi_2231 = VePhim(maVe, ten, soVe, tien)
+        veCuoi_2231?.let {
+            txtKetQua.text = "khách hàng: ${it.khachHang_2231}"
+            txtMaVe.text = it.maVe_2231
+        }
     }
     private fun baoLoi(msg: String, editText: EditText) {
         veCuoi_2231 = null
@@ -48,7 +69,7 @@ class MainActivity : AppCompatActivity() {
         edtKhachHang.text.clear()
         edtSoVe.text.clear()
         chkVip.isChecked = false
-        edtKhachHang.error - null
+        edtKhachHang.error = null
         edtSoVe.error = null
         txtKetQua.text = ""
         txtMaVe.text =""
