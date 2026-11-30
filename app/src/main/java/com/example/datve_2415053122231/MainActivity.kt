@@ -1,20 +1,57 @@
 package com.example.datve_2415053122231
 
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
+import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import android.widget.CheckBox
+import android.widget.EditText
+import android.widget.TextView
 
 class MainActivity : AppCompatActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
+    private lateinit var txtSinhVien: TextView
+    private lateinit var edtKhachHang: EditText
+    private lateinit var edtSoVe: EditText
+    private lateinit var chkVip: CheckBox
+    private lateinit var btnTinhTien: Button
+    private lateinit var btnXoa: Button
+    private lateinit var txtKetQua: TextView
+    private lateinit var txtMaVe : TextView
+
+    var veCuoi_2231: VePhim? = null
+    private var soThuTu = 0
+    override fun onCreate(savedInstanceState: Bundle?){
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_main)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
+        txtSinhVien = findViewById(R.id.txtSinhVien)
+        edtKhachHang = findViewById(R.id.edtKhachHang)
+        edtSoVe = findViewById(R.id.edtSoVe)
+        chkVip = findViewById(R.id.chkVip)
+        btnTinhTien = findViewById(R.id.btnTinhTien)
+        btnXoa = findViewById(R.id.btnXoa)
+        txtKetQua = findViewById(R.id.txtKetQua)
+        txtMaVe = findViewById(R.id.txtMaVe)
+
+        btnTinhTien.setOnClickListener {tinhTien_2231()}
+        btnXoa.setOnClickListener {xoa_2231()}
+
+    }
+    fun tinhTien_2231(){
+
+    }
+    private fun baoLoi(msg: String, editText: EditText) {
+        veCuoi_2231 = null
+        txtKetQua.text = "Lỗi: $msg"
+        txtMaVe.text =""
+        editText.error = msg
+    }
+    fun xoa_2231(){
+        edtKhachHang.text.clear()
+        edtSoVe.text.clear()
+        chkVip.isChecked = false
+        edtKhachHang.error - null
+        edtSoVe.error = null
+        txtKetQua.text = ""
+        txtMaVe.text =""
+        veCuoi_2231 = null
     }
 }
